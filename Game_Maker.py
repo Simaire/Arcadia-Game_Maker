@@ -22,11 +22,21 @@ else:
 
 gamelunch = list(tools.binary.read(filepath))
 
+if os.path.exists(rootpath+'/input/info.json') == True:
+    print("Fichier info detecter: /input/info.json")
+    filepath = rootpath+'/input/info.json'
+else:
+    filepath = input("Chemin du fichier lunch: ")
+
+info = list(tools.binary.read(filepath))
+
+
 with open(rootpath+'/sample/index.py', 'r') as file:
     content = file.read()
 
 content = content.replace('gamelunch = "sample"', 'gamelunch = '+str(gamelunch))
 content = content.replace('gamefile =  "sample"', 'gamefile = '+str(gamefile))
+content = content.replace('info = "sample"', 'info = '+str(info))
 
 with open(rootpath+'/output/index.py', 'w') as file:
     file.write(content)

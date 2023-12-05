@@ -2,5 +2,6 @@
     "nom": "namesample",
     "date": "datesample",
     "desc": "descsample",
+    "creator": "creasample",
     "image": "imgsample"
 }
